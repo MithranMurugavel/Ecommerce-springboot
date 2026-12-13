@@ -1,39 +1,45 @@
 package com.codingmart.ecommerce.service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-import org.springframework.security.core.userdetails.User;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.codingmart.ecommerce.dto.RegisterRequest;
 import com.codingmart.ecommerce.dto.LoginRequest;
+import com.codingmart.ecommerce.dto.RegisterRequest;
+import com.codingmart.ecommerce.entity.User;
+import com.codingmart.ecommerce.exception.UserAlreadyExistsException;
 import com.codingmart.ecommerce.repository.UserRepository;
+
 @Service
 public class UserService {
 
-    private final UserRepository users;
+	@Autowired
+    private final UserRepository userRepository;
     private final PasswordEncoder encoder;
 
     public UserService(UserRepository users, PasswordEncoder encoder) {
-        this.users = users;
+        this.userRepository = users;
         this.encoder = encoder;
     }
 
     public User register(RegisterRequest r) {
-        if (users.findByEmail(r.email()).isPresent()) {
-            throw new IllegalArgumentException("Email already registered");
+        if (userRepository.findByEmail(r.email()).isPresent()) {
+            throw new UserAlreadyExistsException("Email already registered");
         }
         User u = new User();
         u.setFullName(r.fullName());
         u.setEmail(r.email());
         u.setPassword(encoder.encode(r.password()));
-        return users.save(u);
+
+        return userRepository.save(u);
     }
 
     public Map<String, Object> login(LoginRequest r) {
-        User u = users.findByEmail(r.email()).orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
+        User u = userRepository.findByEmail(r.email()).orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
         if (!encoder.matches(r.password(), u.getPassword())) {
             throw new IllegalArgumentException("Invalid email or password");
         }
@@ -41,6 +47,19 @@ public class UserService {
     }
 
     public User getProfile(Long id) {
-        return users.findById(id).orElseThrow(() -> new NoSuchElementException("User not found"));
+        return userRepository.findById(id).orElseThrow(() -> new NoSuchElementException("User not found"));
     }
+    
+    public List<User> getAllUser(){
+    	
+    	return userRepository.findAll();
+    	
+    }
+    
+    public User UpdateName(Long id,String fullName) {
+    	User u = getProfile(id);
+    	u.setFullName(fullName);
+    	return userRepository.save(u);
+    }
+    
 }
