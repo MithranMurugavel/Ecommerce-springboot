@@ -30,5 +30,7 @@ public class CategoryController {
     public List<Category> all() {
         return service.all();
     }
+    
+    
 }
 
