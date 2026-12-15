@@ -37,7 +37,7 @@ public class OrderService {
     }
 
     @Transactional
-    public PurchaseOrder place(Long userId) {
+    public PurchaseOrder place(Long userId) throws Exception {
         User user = users.findById(userId).orElseThrow(() -> new NoSuchElementException("User not found"));
         List<CartItem> cart = carts.findByUserId(userId);
         if (cart.isEmpty()) {
@@ -56,7 +56,7 @@ public class OrderService {
         order.setTotalAmount(total);
         order = orders.save(order);
         for (CartItem ci : cart) {
-            Product p = products.findById(ci.getProduct().getId()).orElseThrow();
+            Product p = products.findById(ci.getProduct().getId()).orElseThrow(()-> new Exception("Product not found"));
             p.setStock(p.getStock() - ci.getQuantity());
             products.save(p);
             OrderItem oi = new OrderItem();

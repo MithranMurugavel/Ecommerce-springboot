@@ -6,6 +6,7 @@ import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import com.codingmart.ecommerce.dto.LoginRequest;
@@ -15,6 +16,7 @@ import com.codingmart.ecommerce.exception.UserAlreadyExistsException;
 import com.codingmart.ecommerce.repository.UserRepository;
 
 @Service
+@Component
 public class UserService {
 
 	@Autowired

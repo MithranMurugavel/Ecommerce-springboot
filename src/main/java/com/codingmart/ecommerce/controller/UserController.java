@@ -26,11 +26,8 @@ public class UserController {
 	
 	
 	@Autowired
-    private final UserService service;
+    private UserService service;
 	
-    public UserController(UserService s) {	
-        service = s;
-    }
     
     @GetMapping
     public List<User> getAllUser() {
