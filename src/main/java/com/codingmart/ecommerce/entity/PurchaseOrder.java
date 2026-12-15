@@ -29,6 +29,7 @@ public class PurchaseOrder {
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public PurchaseOrder() {
+    	
     }
 
     public Long getId() {
